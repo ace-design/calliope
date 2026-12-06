@@ -284,8 +284,8 @@ Each becomes an ADR. Ordered by how much they block.
 | 9 | State management and app structure | First code decision | 1 |
 | 10 | Usage metering and quotas | Needed for the free beta, reused by the subscription | 8 |
 | 11 | Regulatory positioning | Wellbeing versus health claims; Quebec Law 25 and PIPEDA for the Canadian launch, GDPR and others as countries are added; app store rules for health and AI apps | |
-| 12 | Localisation approach | English and French now, Arabic soon: translation workflow, right-to-left, per-country crisis resources, review by native speakers | 1 |
-| 13 | Code quality tooling | Proposed in [ADR-0012](../adr/0012-sonarqube-cloud-on-top-of-the-dart-toolchain.md): Dart's formatter, analyser and tests, then SonarQube Cloud as the gate on new code | 1 |
+| 12 | Localisation approach | Proposed in [ADR-0013](../adr/0013-localisation-languages-countries-and-text-direction.md): interface language, country and entry language are separate; a language is enabled in two steps, journal then AI | 1 |
+| 13 | Code quality tooling | Decided in [ADR-0012](../adr/0012-sonarqube-cloud-on-top-of-the-dart-toolchain.md): Dart's formatter, analyser and tests, then SonarQube Cloud as the gate on new code | 1 |
 | 14 | Clinical review process | Decided in [ADR-0010](../adr/0010-clinical-and-language-review-recorded-against-content-hashes.md): review packets, written confirmation, records naming content hashes | 6, 7 |
 | 15 | Release process | Decided in [ADR-0011](../adr/0011-releases-start-from-a-tag-and-stop-at-the-testing-tracks.md): a tag starts the pipeline, which delivers to the testing tracks; a person promotes; hotfixes are allowed | 1 |
 | 16 | Justification of product claims with jPipe | Decided in [ADR-0008](../adr/0008-jpipe-justifications-for-the-claims-calliope-makes.md): three claims and a release model, run by the pipeline | 6, 14, 15 |

@@ -1,6 +1,6 @@
 # ADR-0012: SonarQube Cloud as the quality gate, on top of Dart's own tools
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 
