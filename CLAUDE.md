@@ -66,7 +66,9 @@ These come from the nature of the product and apply before any ADR is written.
   Crisis detection has a floor that runs on the device whatever the person consented to.
 - **Clinical review is a release gate.** The activity catalogue and the crisis path stay
   marked unreviewed until a clinician has reviewed them; do not present drafts as
-  validated.
+  validated. A model is never a reviewer: never create or edit a file under
+  `content/reviews/`, and never move content out of a drafts directory. Only the
+  architect does, from a reviewer's written confirmation.
 - **English and French now, Arabic soon.** No user-facing string is hard-coded, and no
   layout assumes left-to-right. Nobody on the team reads Arabic yet: do not write Arabic
   content, lexicons or evaluation data, with or without AI assistance, until Arabic

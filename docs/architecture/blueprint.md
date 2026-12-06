@@ -286,7 +286,7 @@ Each becomes an ADR. Ordered by how much they block.
 | 11 | Regulatory positioning | Wellbeing versus health claims; Quebec Law 25 and PIPEDA for the Canadian launch, GDPR and others as countries are added; app store rules for health and AI apps | |
 | 12 | Localisation approach | English and French now, Arabic soon: translation workflow, right-to-left, per-country crisis resources, review by native speakers | 1 |
 | 13 | Code quality tooling | Static analysis, coverage and the quality gate on pull requests; SonarQube is the candidate | 1 |
-| 14 | Clinical review process | Who reviews the catalogue and the crisis path, against what, and how the release gate is enforced | 6, 7 |
+| 14 | Clinical review process | Proposed in [ADR-0010](../adr/0010-clinical-and-language-review-recorded-against-content-hashes.md): review packets, written confirmation, records naming content hashes | 6, 7 |
 | 15 | Release process | GitHub Actions is chosen ([ADR-0003](../adr/0003-github-actions-for-ci-cd.md)); open: signing, store delivery, versioning, what a human still does | 1 |
 | 16 | Justification of product claims with jPipe | Decided in [ADR-0008](../adr/0008-jpipe-justifications-for-the-claims-calliope-makes.md): three claims and a release model, run by the pipeline | 6, 14, 15 |
 
@@ -301,7 +301,7 @@ Each becomes an ADR. Ordered by how much they block.
 | Cloud AI cost grows with engagement | The most engaged users cost the most | Incremental analysis, quotas, on-device where possible |
 | People stop journalling after two weeks | No data, no product | Product problem first: see the brainstorm |
 | Dependence on one model provider | Price or policy change breaks the product | Ports of section 5 |
-| No clinical reviewer is found | The beta cannot start | Start looking now; the gate is not negotiable |
+| No clinical reviewer is found | The beta cannot start | Start looking now; the gate is not negotiable. Crisis content needs a second reviewer with crisis-service experience |
 | Students leave and knowledge goes with them | The project stalls every year | ADRs, this blueprint, `CLAUDE.md`, quality gate on every pull request |
 | Nobody on the team reads Arabic | Arabic cannot be written, evaluated or reviewed, so it cannot ship | Recruit Arabic-speaking contributors and a reviewer before starting; keep every screen right-to-left ready meanwhile |
 | Analysis and safety detection are weak in dialectal Arabic | Unsafe or useless for those users | Validate per language before enabling AI features in that language |
