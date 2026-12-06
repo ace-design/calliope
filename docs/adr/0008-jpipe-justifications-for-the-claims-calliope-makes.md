@@ -1,6 +1,6 @@
 # ADR-0008: jPipe justifications for the claims Calliope makes about itself
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 

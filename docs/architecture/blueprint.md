@@ -279,7 +279,7 @@ Each becomes an ADR. Ordered by how much they block.
 | 4 | Sync and backup | Decided in [ADR-0006](../adr/0006-encrypted-backup-file-owned-by-the-person.md): an encrypted file the person stores where they choose; no sync, no server | 3 |
 | 5 | Accounts and identity | Decided in [ADR-0007](../adr/0007-no-account-and-a-pseudonymous-credential-for-cloud-features.md): no account; a pseudonymous credential created when opting in to cloud features | 2, 4 |
 | 6 | Crisis and safety handling | Decided in [ADR-0004](../adr/0004-layered-safety-gate-and-designed-crisis-response.md); its clinical content is still to be written and reviewed | 2 |
-| 7 | Activity catalogue | Proposed in [ADR-0009](../adr/0009-curated-activity-catalogue-the-model-selects.md): curated, stored as data, the model returns an identifier and a reason | |
+| 7 | Activity catalogue | Decided in [ADR-0009](../adr/0009-curated-activity-catalogue-the-model-selects.md): curated, stored as data, the model returns an identifier and a reason | |
 | 8 | Backend platform, logging and retention | Needed for opt-in cloud analysis: what it runs on, what it logs, what it and the provider retain | 2, 5 |
 | 9 | State management and app structure | First code decision | 1 |
 | 10 | Usage metering and quotas | Needed for the free beta, reused by the subscription | 8 |
@@ -288,7 +288,7 @@ Each becomes an ADR. Ordered by how much they block.
 | 13 | Code quality tooling | Static analysis, coverage and the quality gate on pull requests; SonarQube is the candidate | 1 |
 | 14 | Clinical review process | Who reviews the catalogue and the crisis path, against what, and how the release gate is enforced | 6, 7 |
 | 15 | Release process | GitHub Actions is chosen ([ADR-0003](../adr/0003-github-actions-for-ci-cd.md)); open: signing, store delivery, versioning, what a human still does | 1 |
-| 16 | Justification of product claims with jPipe | Proposed in [ADR-0008](../adr/0008-jpipe-justifications-for-the-claims-calliope-makes.md): three claims and a release model, run by the pipeline | 6, 14, 15 |
+| 16 | Justification of product claims with jPipe | Decided in [ADR-0008](../adr/0008-jpipe-justifications-for-the-claims-calliope-makes.md): three claims and a release model, run by the pipeline | 6, 14, 15 |
 
 ## 9. Risks
 
@@ -406,7 +406,7 @@ The models also say what the architecture must make checkable: a versioned catal
 review records tied to a version, a single place where consent is checked, and an
 evaluation set per language. These become requirements on the corresponding ADRs.
 
-[ADR-0008](../adr/0008-jpipe-justifications-for-the-claims-calliope-makes.md) (proposed)
+[ADR-0008](../adr/0008-jpipe-justifications-for-the-claims-calliope-makes.md)
 sets the scope: three claims (activities reviewed, privacy, crisis handling) and a
 release model that assembles them, with code quality as one piece of its evidence. It
 also fixes how a model is written, where the files live and when the pipeline runs them.

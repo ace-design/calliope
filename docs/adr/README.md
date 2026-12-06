@@ -16,8 +16,8 @@ considered, the choice and its consequences. The process is described in
 | [0005](0005-encrypted-sqlite-database-on-the-device.md) | An encrypted SQLite database on the device | Accepted |
 | [0006](0006-encrypted-backup-file-owned-by-the-person.md) | An encrypted backup file that the person owns | Accepted |
 | [0007](0007-no-account-and-a-pseudonymous-credential-for-cloud-features.md) | No account, and a pseudonymous credential for cloud features | Accepted |
-| [0008](0008-jpipe-justifications-for-the-claims-calliope-makes.md) | jPipe justifications for the claims Calliope makes about itself | Proposed |
-| [0009](0009-curated-activity-catalogue-the-model-selects.md) | A curated activity catalogue; the model selects, it does not invent | Proposed |
+| [0008](0008-jpipe-justifications-for-the-claims-calliope-makes.md) | jPipe justifications for the claims Calliope makes about itself | Accepted |
+| [0009](0009-curated-activity-catalogue-the-model-selects.md) | A curated activity catalogue; the model selects, it does not invent | Accepted |
 
 ## Backlog
 

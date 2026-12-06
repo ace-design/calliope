@@ -1,6 +1,6 @@
 # ADR-0009: A curated activity catalogue; the model selects, it does not invent
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 - **Clinical review:** none yet. This ADR decides how the catalogue is built, stored and
