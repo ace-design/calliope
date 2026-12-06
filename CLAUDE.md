@@ -26,6 +26,7 @@ from `spikes/` into the app; what was learned is rewritten under the normal gate
 | [docs/adr/](docs/adr/) | Architecture Decision Records, one file per decision. |
 | [docs/spikes/](docs/spikes/) | Plans and reports of experiments run before coding. |
 | `spikes/<name>/` | Throwaway code of an experiment. Never part of the product. |
+| `content/` | Planned: the activity catalogue and other reviewed content, as data. Drafts are kept apart and never shipped. |
 
 ADRs record why a choice was made. Claims the product makes about itself and that must
 keep holding ("the activities are reviewed", "privacy is ensured") are to be justified

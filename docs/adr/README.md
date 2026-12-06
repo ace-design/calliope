@@ -17,6 +17,7 @@ considered, the choice and its consequences. The process is described in
 | [0006](0006-encrypted-backup-file-owned-by-the-person.md) | An encrypted backup file that the person owns | Accepted |
 | [0007](0007-no-account-and-a-pseudonymous-credential-for-cloud-features.md) | No account, and a pseudonymous credential for cloud features | Accepted |
 | [0008](0008-jpipe-justifications-for-the-claims-calliope-makes.md) | jPipe justifications for the claims Calliope makes about itself | Proposed |
+| [0009](0009-curated-activity-catalogue-the-model-selects.md) | A curated activity catalogue; the model selects, it does not invent | Proposed |
 
 ## Backlog
 
@@ -29,9 +30,11 @@ for each.
 | How much AI runs on the device, and which cloud model serves those who opt in | Everything in the AI pipeline, cost |
 | Trusted contact | The crisis response offering it |
 | Minimum age and handling of minors | Onboarding, the crisis response |
-| Activity catalogue: curated, generated, or both | Suggestion feature |
 | Backend platform, logging and retention | Cloud AI |
 | Backup file format | The backup feature |
+| Catalogue file format, schema and contraindication tags | The first activity |
+| Content updates without an app release | Fast withdrawal of an activity |
+| Licence of the content | Publishing the catalogue |
 | Export format | The export feature |
 | State management and app structure in Flutter | First line of app code |
 | Usage metering and quotas | The closed beta |

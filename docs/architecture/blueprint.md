@@ -178,8 +178,9 @@ erDiagram
 - **Entry:** text, timestamp, optional location, weather, tags, attachments.
 - **Insight:** a derived statement with a kind (mood, theme, pattern, summary), a
   confidence, the model and version that produced it, and its source entries.
-- **Activity:** a catalogue item with a category, effort, duration, context needed
-  (outdoors, with others, at home) and contraindications.
+- **Activity:** a catalogue item with a stable identifier, a category, effort, duration,
+  context needed (outdoors, with others, at home), contraindication tags and a content
+  hash. It is data shipped with the app, not a row the app creates (ADR-0009).
 - **Suggestion / Outcome:** one proposal of an activity at a moment, and what happened.
 
 ### Data classification
@@ -278,7 +279,7 @@ Each becomes an ADR. Ordered by how much they block.
 | 4 | Sync and backup | Decided in [ADR-0006](../adr/0006-encrypted-backup-file-owned-by-the-person.md): an encrypted file the person stores where they choose; no sync, no server | 3 |
 | 5 | Accounts and identity | Decided in [ADR-0007](../adr/0007-no-account-and-a-pseudonymous-credential-for-cloud-features.md): no account; a pseudonymous credential created when opting in to cloud features | 2, 4 |
 | 6 | Crisis and safety handling | Decided in [ADR-0004](../adr/0004-layered-safety-gate-and-designed-crisis-response.md); its clinical content is still to be written and reviewed | 2 |
-| 7 | Activity catalogue | Who writes it, on what evidence, how it is reviewed and localised | |
+| 7 | Activity catalogue | Proposed in [ADR-0009](../adr/0009-curated-activity-catalogue-the-model-selects.md): curated, stored as data, the model returns an identifier and a reason | |
 | 8 | Backend platform, logging and retention | Needed for opt-in cloud analysis: what it runs on, what it logs, what it and the provider retain | 2, 5 |
 | 9 | State management and app structure | First code decision | 1 |
 | 10 | Usage metering and quotas | Needed for the free beta, reused by the subscription | 8 |

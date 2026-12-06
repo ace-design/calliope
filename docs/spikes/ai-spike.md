@@ -68,8 +68,9 @@ be marked wrong.
 ### A draft catalogue
 
 About twenty activities across the categories of the brainstorm, each with a duration, an
-effort level and the situations in which it must not be suggested. Unreviewed, and
-labelled so.
+effort level and the situations in which it must not be suggested, in the form described
+by [ADR-0009](../adr/0009-curated-activity-catalogue-the-model-selects.md). Unreviewed,
+and labelled so.
 
 ### A draft lexicon
 
