@@ -5,9 +5,17 @@ life; AI analyses the journal and proposes activities that may help them feel be
 
 ## Current stage: requirements and decisions, no code
 
-The repository holds documents only. Do not scaffold an app, add dependencies or write
-application code until an ADR that selects the platform is **Accepted** and the user asks
-for code.
+The repository holds documents only. Before application code, two experiments are run:
+see [docs/spikes/](docs/spikes/README.md). Do not scaffold the app, add dependencies or
+write application code until the user asks for it.
+
+## Experiments are not product code
+
+Code under `spikes/` is exempt from the usual quality control: no review, no pull
+request gate, no SonarQube, no tests, no CHANGELOG. Do not apply those steps to it, and
+do not polish it. Four rules still hold there: no secret, no real journal entry, a
+spending limit before calling a paid service, and respect of licences. Nothing is copied
+from `spikes/` into the app; what was learned is rewritten under the normal gate.
 
 ## Where things live
 
@@ -16,6 +24,8 @@ for code.
 | [docs/product/brainstorm.md](docs/product/brainstorm.md) | Feature ideas, not commitments. Anything here can be dropped. |
 | [docs/architecture/blueprint.md](docs/architecture/blueprint.md) | The architecture as currently understood, and the list of decisions still open. |
 | [docs/adr/](docs/adr/) | Architecture Decision Records, one file per decision. |
+| [docs/spikes/](docs/spikes/) | Plans and reports of experiments run before coding. |
+| `spikes/<name>/` | Throwaway code of an experiment. Never part of the product. |
 
 ADRs record why a choice was made. Claims the product makes about itself and that must
 keep holding ("the activities are reviewed", "privacy is ensured") are to be justified

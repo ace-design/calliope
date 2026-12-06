@@ -304,15 +304,17 @@ Each becomes an ADR. Ordered by how much they block.
 | Students leave and knowledge goes with them | The project stalls every year | ADRs, this blueprint, `CLAUDE.md`, quality gate on every pull request |
 | Analysis and safety detection are weak in dialectal Arabic | Unsafe or useless for those users | Validate per language before enabling AI features in that language |
 
-## 10. Suggested sequence
+## 10. Sequence
 
-1. Settle the product scope of a first version from the [brainstorm](../product/brainstorm.md).
-2. Run the Flutter spike and decide ADR-0002.
-3. Run an AI spike on synthetic journal entries: on-device versus cloud quality for mood,
-   themes and activity selection. Decide where inference runs.
-4. Decide storage, sync and accounts together: they are one decision seen from three sides.
-5. Write the safety ADR and the first catalogue before any AI feature is built.
-6. Only then, structure the code.
+1. Done: product scope, and ADR-0001 to ADR-0007.
+2. Run the two [spikes](../spikes/README.md), in parallel: the Flutter spike and the AI
+   spike. Their code is throwaway and exempt from the quality gate.
+3. From their reports, decide where inference runs and which cloud model is used, then
+   the backend.
+4. In the meantime, write the ADRs that do not depend on them: activity catalogue,
+   release process, code quality tooling, localisation, jPipe justifications.
+5. Find the clinical reviewer; write and review the catalogue and the crisis content.
+6. Only then, structure the code, under the normal quality gate.
 
 ## 11. Delivery: CI/CD, releases and justification
 
