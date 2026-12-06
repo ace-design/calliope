@@ -28,7 +28,16 @@ One throwaway app with four bare screens, no design, no architecture:
 - A Mac, for the iOS build.
 - One iPhone and two Android phones, one of them several years old or low-end.
 - An Apple developer account able to install on a device.
-- A script that generates synthetic entries in English, French, Arabic, and mixtures.
+- A script that generates synthetic entries in English and French, plus a set of Arabic
+  sample texts taken from a freely licensed source.
+
+## Arabic in this spike
+
+Nobody on the team reads Arabic. This spike therefore checks only what can be verified
+mechanically: that the layout mirrors, that mixed-direction text is stored and displayed
+without corruption, and that search matches. Whether writing in Arabic *feels* right
+cannot be judged by us and is postponed until an Arabic speaker joins. A pass here means
+"nothing found that rules Arabic out", not "Arabic works".
 
 ## Questions and criteria
 
@@ -38,16 +47,16 @@ not a number.
 ### Q1. Does writing feel right?
 
 Method: each team member writes three entries of at least 200 words on each platform, in
-their own languages, using the keyboard and dictation. Arabic and mixed-direction
-entries are written by Arabic speakers. Repeat with the screen reader on and with the
-largest system font.
+their own languages, using the keyboard and dictation. Repeat with the screen reader on
+and with the largest system font. For right-to-left, switch the interface to Arabic and
+paste sample text mixed with French and English.
 
 | Criterion | Judged by |
 | --- | --- |
 | Autocorrect, suggestions, selection, copy and paste, and undo behave as in the platform's own notes app | Each writer, per platform |
-| Dictation works in English, French and Arabic | Each writer |
-| An entry mixing Arabic with French or English displays, selects and edits correctly; the cursor goes where expected | Arabic speakers |
-| The whole screen mirrors when the interface is in Arabic | Arabic speakers |
+| Dictation works in English and French | Each writer |
+| Pasted text mixing Arabic with French or English is displayed in the right order, can be selected and edited, and is saved and reloaded unchanged | Observation, compared with the platform's notes app |
+| Every screen mirrors when the interface is set to Arabic; nothing stays anchored to the left | Observation |
 | A 5,000-word entry scrolls and edits without visible lag on the old Android phone | Observation |
 | The editor is usable with VoiceOver and TalkBack, and at the largest font size | Each writer |
 
@@ -67,7 +76,7 @@ Method: an encrypted SQLite database with its key in the platform keystore, fill
 | Cold start to a visible list of entries, old Android phone | Under 2 seconds |
 | Full-text search over 5,000 entries | Under 300 ms |
 | Search finds words with and without accents in French | Yes |
-| Search finds Arabic words, with and without diacritics | Yes; note what it misses in dialect and in Arabic written in Latin characters |
+| Search finds a word copied from an Arabic sample text, with and without its diacritics | Yes. Mechanical check only |
 | A schema change migrates an existing encrypted database | Yes |
 | A photo stored as a separately encrypted file opens, and is unreadable off the device | Yes |
 
@@ -142,6 +151,7 @@ notifications, health data. Each has its own decision later.
 | Outcome | Consequence |
 | --- | --- |
 | Q1 fails with no workaround | ADR-0002 is reopened; React Native and Kotlin Multiplatform are reconsidered |
+| Q1: a right-to-left defect with no workaround | Same, since Arabic is planned; otherwise Arabic text entry is judged later, by Arabic speakers |
 | Q2 fails on one platform | ADR-0005 is reopened; if no encrypted store works under Flutter, so is ADR-0002 |
 | Q3: no refresh without the person acting | ADR-0006 stands with reminders; the case for a backup on our backend gets stronger and is recorded |
 | Q4: no model runs acceptably | The on-device layer of ADR-0004 is the lexicon and, if it runs, the small classifier; AI analysis is cloud only |

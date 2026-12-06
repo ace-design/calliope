@@ -12,8 +12,7 @@
 
 Calliope reads journal entries to recognise mood and themes, to notice a crisis, and to
 choose an activity. We do not know how well models do this on the kind of text people
-write in a journal, least of all in French mixed with English or in dialectal Arabic,
-nor how far a model small enough for a phone falls behind a large one. This spike
+write in a journal, least of all in French mixed with English, nor how far a model small enough for a phone falls behind a large one. This spike
 measures it, on invented entries, on a laptop.
 
 ## What this spike cannot tell us
@@ -24,6 +23,11 @@ measures it, on invented entries, on a laptop.
 - **Invented entries are easier than real ones.** Text produced by a language model is
   cleaner than what people write, and models read it better. The hard cases are therefore
   written by people (see below), and results are read as an upper bound.
+- **It says nothing about Arabic.** Nobody on the team reads Arabic, so we can neither
+  write realistic entries nor judge the answers. Running models on Arabic text we cannot
+  read would produce numbers nobody can check. Arabic gets its own spike, with the same
+  plan, once Arabic speakers have joined: at least two, since every label needs two
+  people.
 - **It says nothing about phones.** Speed, memory and battery are measured in the
   [Flutter spike](flutter-spike.md).
 
@@ -31,14 +35,13 @@ measures it, on invented entries, on a laptop.
 
 ### The entries
 
-About 240 invented journal entries, 20 to 300 words, in four groups of about 60:
+About 180 invented journal entries, 20 to 300 words, in three groups of about 60:
 
 | Group | Written by |
 | --- | --- |
 | English | Team, with AI assistance |
 | French, including Quebec French | Team, with AI assistance |
 | Mixed English and French within an entry | Team members who write that way |
-| Arabic: at least two dialect groups, some in Latin characters, some mixed with French or English | Arabic speakers on the team, by hand |
 
 Within each group:
 
@@ -147,7 +150,7 @@ knowing which model produced it.
 | --- | --- |
 | Which language groups meet the criteria of Q1 to Q3, per configuration? | A table |
 | Does the language of the prompt matter when the entry is in another language? | Yes or no, with the difference |
-| How much worse is Arabic in Latin characters than in Arabic script? | The difference |
+| How much worse are mixed-language entries than single-language ones? | The difference |
 
 ## Not in scope
 
@@ -164,7 +167,7 @@ a phone.
 | The small classifier adds clearly to the lexicon in Q2 | It becomes the second on-device layer of ADR-0004 |
 | The layers combined miss the Q2 criterion in a language group | AI features stay off in that language until this is fixed; ADR-0004 rule 10 applies |
 | The small cloud model matches the large one | The small one is the default; the cost estimate sets the beta quota |
-| Arabic in dialect misses the criteria in every configuration | Arabic ships as a journal without AI features first; the ADR on localisation records it |
+| Mixed-language entries miss the criteria while single-language ones meet them | AI features are enabled per entry, by detected language; mixed entries get the journal and the safety floor only |
 | No cloud provider has acceptable terms on retention and training | Cloud analysis is not offered; this goes back to the product decisions |
 
 ## Deliverables
