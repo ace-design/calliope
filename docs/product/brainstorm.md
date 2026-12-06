@@ -10,19 +10,13 @@
 You write about your day; Calliope notices what tends to make you feel better or worse,
 and proposes something small you can do about it.
 
-## Who it is for (to be decided)
+## Who it is for
 
-Three plausible audiences, which pull the product in different directions:
-
-- **People who already journal** and want more from it. They write a lot; the value is in
-  the insights.
-- **People who feel low or stressed** and want to feel better. They may write little; the
-  value is in the suggestions, and the safety requirements are the highest.
-- **People who want to remember their life.** The value is in the memories; wellbeing is
-  secondary.
-
-The stated purpose (propose activities to feel better) points to the second, with the
-first as early adopters. Worth deciding on purpose.
+Decided on 2026-12-06: Calliope is designed for **people who feel low or stressed and
+want to feel better**. They may write little; the value is in the suggestions, and the
+safety requirements are the highest. **People who already journal** are the expected
+early adopters: they will try a new journalling app and write enough for the analysis to
+have material. Remembering one's life is a welcome side effect, not a goal.
 
 ## 1. Capturing moments
 
@@ -127,13 +121,38 @@ The smallest thing that exercises the whole loop:
 
 Everything else waits until this loop is shown to be worth repeating.
 
-## Questions for the next session
+## Decisions from the session of 2026-12-06
 
-1. Which audience comes first?
-2. Is "the journal never leaves the phone" a promise of the product, or a setting?
-3. Free, paid, or subscription? Cloud AI makes this an architectural question.
-4. Which languages and which countries at launch? English and French from day one?
-5. Is there a clinical or research partner to review the catalogue and the crisis path?
-6. Is Calliope also a research vehicle (studies, publications)? That would add consent,
-   ethics approval and data-collection requirements to the architecture.
-7. Who is on the team, and with which skills? ADR-0002 depends on it.
+These answer the questions the first draft ended with. They are product decisions; the
+architectural decisions that follow from them are recorded as ADRs.
+
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | Which audience first? | People who feel low or stressed. People who already journal are the early adopters. |
+| 2 | Does the journal ever leave the phone? | Local by default. Cloud analysis and backup are opt-in, each with its own consent, each revocable. The journal works with everything off. Crisis detection has a floor that runs on the device and does not depend on any consent. |
+| 3 | Business model? | Free closed beta with a usage quota per user. Designed for a free journal with a subscription for cloud AI. No advertising. Safety features are never paid. |
+| 4 | Countries and languages? | Canada, in English and French, for the first version. More countries and languages soon after. Arabic comes early, including for users in Canada. |
+| 5 | Clinical partner? | None yet. The activity catalogue and the crisis path are drafted from published evidence and marked unreviewed. Clinical review is a release gate: no user sees an AI suggestion before it has happened. |
+| 6 | Research vehicle? | Not for the beta. Opt-in studies inside the app are expected later, so consent is recorded per purpose and outcomes are stored in a structured form from the start. Nothing measured on beta testers is published as research on participants. |
+| 7 | Team? | An architect and a handful of students, with no mobile experience. Content is written by the team, assisted by Claude. Much of the code is written with an AI assistant, so readability and reviewability come first. Code quality is tracked with a static analysis platform; SonarQube is the candidate. |
+
+### What these decisions add to the feature list
+
+- **Languages.** The language of the interface and the language of an entry are separate:
+  someone may use the app in French and write in Arabic, or mix languages within one
+  entry. The analysis follows the entry.
+- **Arabic.** Right-to-left layout on every screen, mixed-direction text in entries, and
+  journals written in dialect, often in Latin characters. Safety detection is validated
+  per language. The catalogue and the crisis wording get cultural review, not only
+  translation.
+- **Content written with AI assistance** goes through the same gate as the rest: clinical
+  review for the catalogue and the crisis path, and review by a native speaker for each
+  language.
+- **Students come and go.** What the team knows has to live in the repository.
+
+## Still open
+
+1. Who will do the clinical review, and when is it scheduled relative to the beta?
+2. How many beta testers, recruited how?
+3. Which Arabic-speaking communities first? This selects the dialects to test.
+4. Minimum age.

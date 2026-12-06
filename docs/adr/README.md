@@ -11,6 +11,7 @@ considered, the choice and its consequences. The process is described in
 | --- | --- | --- |
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
 | [0002](0002-flutter-as-app-framework.md) | Flutter as the app framework | Proposed |
+| [0003](0003-github-actions-for-ci-cd.md) | GitHub Actions for CI/CD | Accepted |
 
 ## Backlog
 
@@ -20,7 +21,7 @@ for each.
 
 | Topic | Blocks |
 | --- | --- |
-| Where AI inference runs (device, cloud, or both) | Everything in the AI pipeline, the privacy model, cost |
+| How much AI runs on the device, and which cloud model serves those who opt in | Everything in the AI pipeline, cost |
 | Journal storage and encryption at rest | Any persistence code |
 | Sync and backup model (none, user's own cloud, Calliope backend) | Account model, backend scope |
 | Account and identity model | Backend, onboarding |
@@ -28,4 +29,9 @@ for each.
 | Activity catalogue: curated, generated, or both | Suggestion feature |
 | Backend platform, if a backend exists | Sync, cloud AI |
 | State management and app structure in Flutter | First line of app code |
-| Business model | AI cost envelope, feature gating |
+| Usage metering and quotas | The closed beta |
+| Localisation approach (English, French, then Arabic and right-to-left) | First screen |
+| Code quality tooling (SonarQube is the candidate) | First pull request with code |
+| Clinical review process for the catalogue and the crisis path | The beta |
+| Release process: versioning, signing, store delivery | The first release |
+| Justification of product claims with jPipe | The first release |

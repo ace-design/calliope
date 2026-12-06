@@ -34,6 +34,19 @@ chatbot attached: the app learns which activities help this person.
 This boundary is architectural, not only a matter of wording: it determines the
 regulatory regime, what the AI is allowed to say, and what app stores will accept.
 
+### Product decisions the architecture rests on
+
+Taken on 2026-12-06 and detailed in the
+[brainstorm](../product/brainstorm.md#decisions-from-the-session-of-2026-12-06):
+
+- Designed for people who feel low or stressed; safety is part of the first version.
+- Local by default; cloud analysis and backup are opt-in, per purpose, revocable.
+- Free closed beta with per-user quotas; later a free journal and a paid cloud AI.
+- Canada, English and French first; Arabic early. Every screen supports right-to-left.
+- Clinical review of the catalogue and the crisis path is a release gate.
+- Not a research instrument for the beta; opt-in studies later.
+- A small team of students without mobile experience, working with an AI assistant.
+
 ## 3. Quality attributes, in priority order
 
 1. **Privacy.** The journal stays under the person's control. Nothing leaves the device
@@ -47,6 +60,8 @@ regulatory regime, what the AI is allowed to say, and what app stores will accep
 5. **Cost control.** AI cost per active user is bounded and known.
 6. **Changeability.** The AI provider and model can be replaced without touching the
    domain or the interface.
+7. **Readability.** The team is small, changes every year and reviews code written with
+   an AI assistant. Code that a newcomer cannot review is a defect, whoever wrote it.
 
 When two of these conflict, the higher one wins. That ordering is itself a decision and
 should be challenged now if it is wrong.
@@ -76,8 +91,10 @@ flowchart TB
     A -. opt-in .-> C
 ```
 
-Everything under *Optional services* is open. The app must remain useful if none of it
-exists. If a cloud model is used, the app never calls the provider directly: an API key
+The backend and the model provider are needed as soon as someone opts in to cloud
+analysis; their technology is open. The app must remain useful if none of the optional
+services is reachable or consented to. The backend meters usage per user from the first
+day: the beta needs quotas, and the later subscription needs the same measure. If a cloud model is used, the app never calls the provider directly: an API key
 shipped inside a mobile app can be extracted, so calls go through a backend that
 authenticates the user, enforces quotas and holds the key.
 
@@ -133,7 +150,7 @@ flowchart TB
 | **Insights** | What the app has inferred: mood per entry, themes, recurring patterns, summaries. Each insight keeps a link to the entries it comes from. |
 | **Activities** | The catalogue of activities, the suggestions made, and their outcome (accepted, done, skipped, how the person felt afterwards). |
 | **Safety** | Detects entries that need a designed response and decides what the AI may and may not produce. Sits in front of every AI output shown to the person. |
-| **Consent** | What the person has agreed to, per purpose (analysis, cloud processing, health data, sync). Every port that moves data checks it. |
+| **Consent** | What the person has agreed to, per purpose (cloud analysis, backup, health data, and later research studies). Each purpose is granted and revoked alone. Every port that moves data checks it. |
 
 ### Ports that matter most
 
@@ -208,8 +225,14 @@ Design positions taken in this draft, each to be confirmed by an ADR:
   the amount of text that leaves the device.
 - **The AI never speaks in the first person as a therapist,** makes no diagnosis, and
   names no condition.
+- **The safety gate has a floor on the device.** Crisis detection must work for someone
+  who has consented to nothing, so a local check always runs; the cloud model, when
+  consented to, adds to it and never replaces it.
+- **Analysis follows the language of the entry,** not the language of the interface, and
+  must cope with entries that mix languages. Safety detection is validated separately in
+  each supported language.
 
-### Where inference runs (open, and the most consequential decision)
+### Where inference runs (partly decided, and the most consequential decision)
 
 | | On-device | Cloud, through a backend | Hybrid |
 | --- | --- | --- | --- |
@@ -220,9 +243,12 @@ Design positions taken in this draft, each to be confirmed by an ADR:
 | Devices | Recent phones only | All | All, degraded on old ones |
 | Complexity | Model delivery, updates, battery | Backend, accounts, billing | Both |
 
-Working hypothesis: design for hybrid behind the ports of section 5, ship the first
-version with a single adapter, and choose that adapter in an ADR after a spike that
-measures on-device quality on realistic entries.
+The product decision "local by default, cloud opt-in" narrows this: journal text reaches
+a cloud model only for people who have switched it on, and the safety floor is local in
+every case. What remains open is how much analysis runs on the device for those who have
+not opted in: none, a basic one, or a full one on capable phones. An ADR settles it after
+a spike that measures on-device quality on realistic entries in English, French, mixed
+language, and dialectal Arabic.
 
 ## 8. Open decisions
 
@@ -231,7 +257,7 @@ Each becomes an ADR. Ordered by how much they block.
 | # | Decision | Why it matters | Depends on |
 | --- | --- | --- | --- |
 | 1 | App framework | Proposed in [ADR-0002](../adr/0002-flutter-as-app-framework.md) | |
-| 2 | Where AI inference runs | Shapes privacy, cost, backend, offline behaviour | Spike on model quality |
+| 2 | How much AI runs on the device, and which cloud model serves those who opt in | Shapes quality without consent, cost, offline behaviour | Spike on model quality |
 | 3 | Storage and encryption at rest | Needed before any persistence code | 1 |
 | 4 | Sync and backup | A lost phone must not mean a lost journal, yet a server holding journals is a liability. Options: none, export only, the person's own cloud, end-to-end encrypted backend | 3 |
 | 5 | Accounts and identity | No account at all is possible if 2 is on-device and 4 is not a backend | 2, 4 |
@@ -239,9 +265,13 @@ Each becomes an ADR. Ordered by how much they block.
 | 7 | Activity catalogue | Who writes it, on what evidence, how it is reviewed and localised | |
 | 8 | Backend platform | Only if 2, 4 or 5 need one | 2, 4, 5 |
 | 9 | State management and app structure | First code decision | 1 |
-| 10 | Business model | Cloud AI has a running cost; someone pays | 2 |
-| 11 | Regulatory positioning | Wellbeing versus health claims; privacy law in the launch markets (GDPR, Quebec Law 25, PIPEDA, US state health-data laws); app store rules for health and AI apps | Launch markets |
-| 12 | Languages at launch | Affects model choice, catalogue and crisis resources | |
+| 10 | Usage metering and quotas | Needed for the free beta, reused by the subscription | 8 |
+| 11 | Regulatory positioning | Wellbeing versus health claims; Quebec Law 25 and PIPEDA for the Canadian launch, GDPR and others as countries are added; app store rules for health and AI apps | |
+| 12 | Localisation approach | English and French now, Arabic soon: translation workflow, right-to-left, per-country crisis resources, review by native speakers | 1 |
+| 13 | Code quality tooling | Static analysis, coverage and the quality gate on pull requests; SonarQube is the candidate | 1 |
+| 14 | Clinical review process | Who reviews the catalogue and the crisis path, against what, and how the release gate is enforced | 6, 7 |
+| 15 | Release process | GitHub Actions is chosen ([ADR-0003](../adr/0003-github-actions-for-ci-cd.md)); open: signing, store delivery, versioning, what a human still does | 1 |
+| 16 | Justification of product claims with jPipe | Which claims are justified by a model, what evidence they need, how the pipeline checks it | 6, 14, 15 |
 
 ## 9. Risks
 
@@ -254,6 +284,9 @@ Each becomes an ADR. Ordered by how much they block.
 | Cloud AI cost grows with engagement | The most engaged users cost the most | Incremental analysis, quotas, on-device where possible |
 | People stop journalling after two weeks | No data, no product | Product problem first: see the brainstorm |
 | Dependence on one model provider | Price or policy change breaks the product | Ports of section 5 |
+| No clinical reviewer is found | The beta cannot start | Start looking now; the gate is not negotiable |
+| Students leave and knowledge goes with them | The project stalls every year | ADRs, this blueprint, `CLAUDE.md`, quality gate on every pull request |
+| Analysis and safety detection are weak in dialectal Arabic | Unsafe or useless for those users | Validate per language before enabling AI features in that language |
 
 ## 10. Suggested sequence
 
@@ -264,3 +297,94 @@ Each becomes an ADR. Ordered by how much they block.
 4. Decide storage, sync and accounts together: they are one decision seen from three sides.
 5. Write the safety ADR and the first catalogue before any AI feature is built.
 6. Only then, structure the code.
+
+## 11. Delivery: CI/CD, releases and justification
+
+Requirement added on 2026-12-06: integration, delivery and releasing are automated. The
+pipeline runs on GitHub Actions ([ADR-0003](../adr/0003-github-actions-for-ci-cd.md)).
+The rest of this section states the shape and the constraints for the ADRs to come.
+
+### Pipeline
+
+```mermaid
+flowchart LR
+    PR[Pull request into dev] --> CI[Format, analyse, test<br/>quality gate]
+    CI --> RV[Human review and merge]
+    RV --> DV[dev: build both platforms<br/>internal test build]
+    DV --> RB[release/X.Y.Z into main]
+    RB --> TG[Tag pushed by a human]
+    TG --> JG{Release justification holds?}
+    JG -- no --> ST[Release stops, missing evidence listed]
+    JG -- yes --> SG[Sign and build]
+    SG --> BT[TestFlight and Play testing track]
+    BT --> PM[Promotion to production<br/>by a human, in the stores]
+```
+
+Constraints already known:
+
+- **The branching model is fixed:** work branches into `dev`, one release branch into
+  `main`, a tag pushed by a human. Automation starts from that tag and never creates it.
+- **A human promotes to production.** The pipeline delivers to the stores' testing tracks;
+  store review and the final promotion stay manual. For this audience, an unattended
+  production release is not wanted.
+- **iOS builds need macOS runners** and Apple signing material; Android needs a keystore.
+  Signing secrets live in the pipeline's secret store, never in the repository, and are
+  not available to pull requests from forks.
+- **The repository is public.** Everything in it is readable by anyone: the safety rules,
+  the prompts, the catalogue and the review records. Nothing private about a reviewer or
+  a tester is committed, and workflows assume that a pull request may be hostile.
+- **The pipeline never handles real journal data.** Tests and AI evaluations run on
+  synthetic entries.
+- **Three things are released, on different rhythms:** the app, the backend, and the
+  content (activity catalogue, crisis resources, prompts, translations). Content changes
+  more often than code and carries the clinical review gate, so it is versioned on its
+  own and its version is recorded in each app release.
+- **A CHANGELOG** is kept from the first release and describes what changes for users.
+
+### Where jPipe fits
+
+ADRs and justification models answer different questions and both are kept.
+
+| | ADR | jPipe justification |
+| --- | --- | --- |
+| Question | Why did we choose this? | What supports the claim that this holds, now? |
+| Written | Once, when deciding | Once, then checked at every run |
+| Changes when | A new decision supersedes it | The evidence changes or goes missing |
+| Read by | People | People, and the pipeline |
+
+jPipe is used to justify the claims the product makes about itself, such as "the
+activities are reviewed" or "privacy is ensured". Each is the conclusion of a
+justification model, and the pipeline checks at each release that its evidence is
+present and current.
+
+A claim as broad as "privacy is ensured" cannot rest on one piece of evidence. Its model
+breaks it down until each leaf names something that exists and can be checked:
+
+| Conclusion | Supported by | Evidence at the leaves |
+| --- | --- | --- |
+| **The activities are reviewed** | Every activity in the shipped catalogue has been clinically reviewed | A signed review record for the exact catalogue version |
+| | Each activity states when it must not be suggested | A check of the catalogue's contraindication fields |
+| | Each language has been reviewed by a native speaker | A review record per language and catalogue version |
+| **Privacy is ensured** | The journal is encrypted at rest | Tests of the storage layer; key held in the platform keystore |
+| | Nothing leaves the device without consent | Tests on the consent check of every port that moves data |
+| | Operational data carries no journal content | Inspection of what logging and crash reporting send |
+| | Consent can be revoked and data deleted | Tests of revocation and of deletion, derived data included |
+| | The cloud provider neither keeps nor trains on entries | The contract terms in force, with their date |
+| **A crisis is handled safely** | Detection works in each enabled language | Evaluation on the synthetic test set, above a stated threshold |
+| | The response has been clinically reviewed | A signed review record for the crisis path version |
+| | Resources are correct for each country | A dated verification of each helpline |
+| **The code meets the quality bar** | | Quality gate result, test results, coverage |
+
+With this, "clinical review is a release gate" stops being a rule people must remember:
+a release whose catalogue changed since the last signed review fails its justification
+and does not ship. Some leaves are checked by a machine (tests, evaluations), others by
+a person who signs a record; the model makes that difference visible, and the wording of
+a claim must not promise more than its evidence shows.
+
+The models also say what the architecture must make checkable: a versioned catalogue,
+review records tied to a version, a single place where consent is checked, and an
+evaluation set per language. These become requirements on the corresponding ADRs.
+
+Proposed scope: the four conclusions above, written when the first of their evidence
+exists. Design decisions with no checkable evidence stay in ADRs; an ADR points to a
+justification model when its decision includes a claim that must keep holding.

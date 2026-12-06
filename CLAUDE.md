@@ -17,6 +17,10 @@ for code.
 | [docs/architecture/blueprint.md](docs/architecture/blueprint.md) | The architecture as currently understood, and the list of decisions still open. |
 | [docs/adr/](docs/adr/) | Architecture Decision Records, one file per decision. |
 
+ADRs record why a choice was made. Claims the product makes about itself and that must
+keep holding ("the activities are reviewed", "privacy is ensured") are to be justified
+with jPipe models checked in the pipeline; see section 11 of the blueprint.
+
 ## Working with ADRs
 
 - One decision per file, named `NNNN-short-title.md`, numbered in order, never renumbered.
@@ -45,8 +49,26 @@ These come from the nature of the product and apply before any ADR is written.
   the model is wrong.
 - **The journal must work without AI and without a network.** Writing is the core; the
   analysis is an addition.
+- **Local by default.** Cloud analysis and backup are opt-in, per purpose, revocable.
+  Crisis detection has a floor that runs on the device whatever the person consented to.
+- **Clinical review is a release gate.** The activity catalogue and the crisis path stay
+  marked unreviewed until a clinician has reviewed them; do not present drafts as
+  validated.
+- **English and French now, Arabic soon.** No user-facing string is hard-coded, and no
+  layout assumes left-to-right.
+- **The readers of this repository are students new to mobile development.** Prefer the
+  plain, well-documented solution; explain a choice where a newcomer would wonder.
+
+Product decisions are listed in
+[docs/product/brainstorm.md](docs/product/brainstorm.md#decisions-from-the-session-of-2026-12-06).
 
 ## Branches
 
-The global workflow applies. The repository has no `dev` branch yet: ask before creating
-it, and do not commit to `main`.
+The global workflow applies: `main` holds released content and `dev` is the integration
+branch.
+
+**Until coding starts, documents are committed directly to `dev`** (decided by the user on
+2026-12-06). From the first commit of application code, work goes on a branch cut from
+`dev` and comes back through a pull request.
+
+The repository is public: commit nothing private about a person, and no secret.
