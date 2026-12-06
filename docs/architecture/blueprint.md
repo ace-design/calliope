@@ -286,8 +286,8 @@ Each becomes an ADR. Ordered by how much they block.
 | 11 | Regulatory positioning | Wellbeing versus health claims; Quebec Law 25 and PIPEDA for the Canadian launch, GDPR and others as countries are added; app store rules for health and AI apps | |
 | 12 | Localisation approach | English and French now, Arabic soon: translation workflow, right-to-left, per-country crisis resources, review by native speakers | 1 |
 | 13 | Code quality tooling | Static analysis, coverage and the quality gate on pull requests; SonarQube is the candidate | 1 |
-| 14 | Clinical review process | Proposed in [ADR-0010](../adr/0010-clinical-and-language-review-recorded-against-content-hashes.md): review packets, written confirmation, records naming content hashes | 6, 7 |
-| 15 | Release process | GitHub Actions is chosen ([ADR-0003](../adr/0003-github-actions-for-ci-cd.md)); open: signing, store delivery, versioning, what a human still does | 1 |
+| 14 | Clinical review process | Decided in [ADR-0010](../adr/0010-clinical-and-language-review-recorded-against-content-hashes.md): review packets, written confirmation, records naming content hashes | 6, 7 |
+| 15 | Release process | Proposed in [ADR-0011](../adr/0011-releases-start-from-a-tag-and-stop-at-the-testing-tracks.md): a tag starts the pipeline, which delivers to the testing tracks; a person promotes | 1 |
 | 16 | Justification of product claims with jPipe | Decided in [ADR-0008](../adr/0008-jpipe-justifications-for-the-claims-calliope-makes.md): three claims and a release model, run by the pipeline | 6, 14, 15 |
 
 ## 9. Risks
@@ -359,7 +359,12 @@ Constraints already known:
   content (activity catalogue, crisis resources, prompts, translations). Content changes
   more often than code and carries the clinical review gate, so it is versioned on its
   own and its version is recorded in each app release.
-- **A CHANGELOG** is kept from the first release and describes what changes for users.
+- **A CHANGELOG** is kept from the first application code and describes what changes for
+  users.
+- **Draft content reaches team members only.** Development and internal builds may load
+  drafts, marked on screen; a release build cannot
+  ([ADR-0011](../adr/0011-releases-start-from-a-tag-and-stop-at-the-testing-tracks.md), proposed).
+- **`dev` stays releasable.** There is no hotfix route apart from a normal release.
 
 ### Where jPipe fits
 

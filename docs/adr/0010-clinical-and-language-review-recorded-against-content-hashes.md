@@ -1,6 +1,6 @@
 # ADR-0010: Clinical and language review, recorded against content hashes
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 - **Clinical review:** this process has itself not been seen by a clinician. The first
