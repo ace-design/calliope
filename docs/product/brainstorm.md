@@ -164,4 +164,5 @@ architectural decisions that follow from them are recorded as ADRs.
    Nobody on the team reads Arabic: Arabic-speaking contributors, at least two, and a
    reviewer are needed before any Arabic content, lexicon or evaluation can be written.
    Until then the app is built ready for right-to-left, and Arabic is not enabled.
-4. Minimum age.
+4. Minimum age: adults only until decided otherwise (ADR-0014, proposed).
+5. Who publishes Calliope: the legal entity answerable for it.

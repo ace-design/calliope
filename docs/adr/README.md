@@ -22,6 +22,7 @@ considered, the choice and its consequences. The process is described in
 | [0011](0011-releases-start-from-a-tag-and-stop-at-the-testing-tracks.md) | Releases start from a human's tag and stop at the stores' testing tracks | Accepted |
 | [0012](0012-sonarqube-cloud-on-top-of-the-dart-toolchain.md) | SonarQube Cloud as the quality gate, on top of Dart's own tools | Accepted |
 | [0013](0013-localisation-languages-countries-and-text-direction.md) | Localisation: languages, countries and text direction are separate | Accepted |
+| [0014](0014-a-general-wellbeing-app-under-quebec-privacy-law.md) | A general wellbeing app, held to Quebec's privacy law as the baseline | Proposed |
 
 ## Backlog
 
@@ -33,14 +34,15 @@ for each.
 | --- | --- |
 | How much AI runs on the device, and which cloud model serves those who opt in | Everything in the AI pipeline, cost |
 | Trusted contact | The crisis response offering it |
-| Minimum age and handling of minors | Onboarding, the crisis response |
+| Minors, if the audience is widened beyond adults | Any user under the age of majority |
 | Backend platform, logging and retention | Cloud AI |
 | Backup file format | The backup feature |
 | Catalogue file format, schema and contraindication tags | The first activity |
 | Content updates without an app release | Fast withdrawal of an activity |
 | Licence of the content | Publishing the catalogue |
 | Reporting a concern about a suggestion | The beta |
-| Ownership of the Apple and Google developer accounts | The first signed build |
+| Publisher, person in charge of personal information, and developer accounts | The beta |
+| Privacy impact assessment, privacy policy and terms of use | The beta |
 | Export format | The export feature |
 | State management and app structure in Flutter | First line of app code |
 | Usage metering and quotas | The closed beta |
