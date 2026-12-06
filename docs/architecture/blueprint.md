@@ -392,7 +392,8 @@ breaks it down until each leaf names something that exists and can be checked:
 | **A crisis is handled safely** | Detection works in each enabled language | Evaluation on the synthetic test set, above a stated threshold |
 | | The response has been clinically reviewed | A signed review record for the crisis path version |
 | | Resources are correct for each country | A dated verification of each helpline |
-| **The code meets the quality bar** | | Quality gate result, test results, coverage |
+| **This release can be offered to users** | The three claims above hold | Their justifications, assembled |
+| | The code passed the quality gate | Quality gate result for the release commit |
 
 With this, "clinical review is a release gate" stops being a rule people must remember:
 a release whose catalogue changed since the last signed review fails its justification
