@@ -29,7 +29,9 @@ from `spikes/` into the app; what was learned is rewritten under the normal gate
 
 ADRs record why a choice was made. Claims the product makes about itself and that must
 keep holding ("the activities are reviewed", "privacy is ensured") are to be justified
-with jPipe models checked in the pipeline; see section 11 of the blueprint.
+with jPipe models checked in the pipeline; see
+[ADR-0008](docs/adr/0008-jpipe-justifications-for-the-claims-calliope-makes.md). No model
+is written before the evidence it names exists.
 
 ## Working with ADRs
 

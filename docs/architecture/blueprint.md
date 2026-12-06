@@ -287,7 +287,7 @@ Each becomes an ADR. Ordered by how much they block.
 | 13 | Code quality tooling | Static analysis, coverage and the quality gate on pull requests; SonarQube is the candidate | 1 |
 | 14 | Clinical review process | Who reviews the catalogue and the crisis path, against what, and how the release gate is enforced | 6, 7 |
 | 15 | Release process | GitHub Actions is chosen ([ADR-0003](../adr/0003-github-actions-for-ci-cd.md)); open: signing, store delivery, versioning, what a human still does | 1 |
-| 16 | Justification of product claims with jPipe | Which claims are justified by a model, what evidence they need, how the pipeline checks it | 6, 14, 15 |
+| 16 | Justification of product claims with jPipe | Proposed in [ADR-0008](../adr/0008-jpipe-justifications-for-the-claims-calliope-makes.md): three claims and a release model, run by the pipeline | 6, 14, 15 |
 
 ## 9. Risks
 
@@ -404,6 +404,8 @@ The models also say what the architecture must make checkable: a versioned catal
 review records tied to a version, a single place where consent is checked, and an
 evaluation set per language. These become requirements on the corresponding ADRs.
 
-Scope to be confirmed in its ADR: the four conclusions above, written when the first of their evidence
-exists. Design decisions with no checkable evidence stay in ADRs; an ADR points to a
-justification model when its decision includes a claim that must keep holding.
+[ADR-0008](../adr/0008-jpipe-justifications-for-the-claims-calliope-makes.md) (proposed)
+sets the scope: three claims (activities reviewed, privacy, crisis handling) and a
+release model that assembles them, with code quality as one piece of its evidence. It
+also fixes how a model is written, where the files live and when the pipeline runs them.
+Design decisions with no checkable evidence stay in ADRs.
