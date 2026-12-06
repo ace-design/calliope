@@ -194,7 +194,7 @@ erDiagram
 Derived data is the class that gets forgotten: a mood history is as revealing as the text
 it came from.
 
-### Storage, backup and identity (proposed)
+### Storage, backup and identity
 
 - **On the device:** one SQLite database encrypted as a whole, its key in the platform
   keystore and bound to the device; media in separately encrypted files. Excluded from
@@ -239,7 +239,7 @@ Design positions taken in this draft, each to be confirmed by an ADR:
   names no condition.
 - **Help does not depend on detection.** A "Get help now" entry is always on screen, since
   any detector will miss some entries
-  ([ADR-0004](../adr/0004-layered-safety-gate-and-designed-crisis-response.md), proposed).
+  ([ADR-0004](../adr/0004-layered-safety-gate-and-designed-crisis-response.md)).
 - **When the gate cannot run, no AI output is shown.**
 - **The safety gate has a floor on the device.** Crisis detection must work for someone
   who has consented to nothing, so a local check always runs; the cloud model, when
@@ -272,12 +272,12 @@ Each becomes an ADR. Ordered by how much they block.
 
 | # | Decision | Why it matters | Depends on |
 | --- | --- | --- | --- |
-| 1 | App framework | Proposed in [ADR-0002](../adr/0002-flutter-as-app-framework.md) | |
+| 1 | App framework | Flutter ([ADR-0002](../adr/0002-flutter-as-app-framework.md)); to be confirmed by the spike it describes | |
 | 2 | How much AI runs on the device, and which cloud model serves those who opt in | Shapes quality without consent, cost, offline behaviour | Spike on model quality |
-| 3 | Storage and encryption at rest | Proposed in [ADR-0005](../adr/0005-encrypted-sqlite-database-on-the-device.md): one SQLite database encrypted as a whole, key in the platform keystore | 1 |
-| 4 | Sync and backup | Proposed in [ADR-0006](../adr/0006-encrypted-backup-file-owned-by-the-person.md): an encrypted file the person stores where they choose; no sync, no server | 3 |
-| 5 | Accounts and identity | Proposed in [ADR-0007](../adr/0007-no-account-and-a-pseudonymous-credential-for-cloud-features.md): no account; a pseudonymous credential created when opting in to cloud features | 2, 4 |
-| 6 | Crisis and safety handling | Proposed in [ADR-0004](../adr/0004-layered-safety-gate-and-designed-crisis-response.md); its clinical content is still to be written and reviewed | 2 |
+| 3 | Storage and encryption at rest | Decided in [ADR-0005](../adr/0005-encrypted-sqlite-database-on-the-device.md): one SQLite database encrypted as a whole, key in the platform keystore | 1 |
+| 4 | Sync and backup | Decided in [ADR-0006](../adr/0006-encrypted-backup-file-owned-by-the-person.md): an encrypted file the person stores where they choose; no sync, no server | 3 |
+| 5 | Accounts and identity | Decided in [ADR-0007](../adr/0007-no-account-and-a-pseudonymous-credential-for-cloud-features.md): no account; a pseudonymous credential created when opting in to cloud features | 2, 4 |
+| 6 | Crisis and safety handling | Decided in [ADR-0004](../adr/0004-layered-safety-gate-and-designed-crisis-response.md); its clinical content is still to be written and reviewed | 2 |
 | 7 | Activity catalogue | Who writes it, on what evidence, how it is reviewed and localised | |
 | 8 | Backend platform, logging and retention | Needed for opt-in cloud analysis: what it runs on, what it logs, what it and the provider retain | 2, 5 |
 | 9 | State management and app structure | First code decision | 1 |
@@ -401,6 +401,6 @@ The models also say what the architecture must make checkable: a versioned catal
 review records tied to a version, a single place where consent is checked, and an
 evaluation set per language. These become requirements on the corresponding ADRs.
 
-Proposed scope: the four conclusions above, written when the first of their evidence
+Scope to be confirmed in its ADR: the four conclusions above, written when the first of their evidence
 exists. Design decisions with no checkable evidence stay in ADRs; an ADR points to a
 justification model when its decision includes a claim that must keep holding.

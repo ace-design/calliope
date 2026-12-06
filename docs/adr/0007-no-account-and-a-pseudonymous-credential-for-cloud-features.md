@@ -1,6 +1,6 @@
 # ADR-0007: No account, and a pseudonymous credential for cloud features
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 

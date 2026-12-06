@@ -1,6 +1,6 @@
 # ADR-0005: An encrypted SQLite database on the device
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 

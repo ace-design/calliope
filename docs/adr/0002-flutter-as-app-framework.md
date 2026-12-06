@@ -1,6 +1,6 @@
 # ADR-0002: Flutter as the app framework
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 
@@ -78,10 +78,10 @@ is written and tested twice, which a small team cannot sustain at this stage.
 
 ## Decision
 
-Proposed: build Calliope with Flutter. It gives a team with no mobile experience one
+We build Calliope with Flutter. It gives a team with no mobile experience one
 language, one toolchain and one code base to learn and to review, and nothing in the known
 requirements rules it out. The two risks specific to this product, text-editing quality
-and on-device AI, are checked by a spike before the ADR is accepted.
+and on-device AI, are checked by a spike before application code is written.
 
 ## Consequences
 
@@ -100,7 +100,7 @@ and on-device AI, are checked by a spike before the ADR is accepted.
 
 ## Validation
 
-Before acceptance, a throwaway spike on one Android and one iOS device answers:
+Before application code is written, a throwaway spike on one Android and one iOS device answers:
 
 1. Does long-form text entry feel right (autocorrect, dictation, selection, screen
    readers, large fonts), in English, in French, and in Arabic mixed with either?

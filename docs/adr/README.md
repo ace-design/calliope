@@ -10,12 +10,12 @@ considered, the choice and its consequences. The process is described in
 | ADR | Title | Status |
 | --- | --- | --- |
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
-| [0002](0002-flutter-as-app-framework.md) | Flutter as the app framework | Proposed |
+| [0002](0002-flutter-as-app-framework.md) | Flutter as the app framework | Accepted |
 | [0003](0003-github-actions-for-ci-cd.md) | GitHub Actions for CI/CD | Accepted |
-| [0004](0004-layered-safety-gate-and-designed-crisis-response.md) | A layered safety gate and a human-written crisis response | Proposed |
-| [0005](0005-encrypted-sqlite-database-on-the-device.md) | An encrypted SQLite database on the device | Proposed |
-| [0006](0006-encrypted-backup-file-owned-by-the-person.md) | An encrypted backup file that the person owns | Proposed |
-| [0007](0007-no-account-and-a-pseudonymous-credential-for-cloud-features.md) | No account, and a pseudonymous credential for cloud features | Proposed |
+| [0004](0004-layered-safety-gate-and-designed-crisis-response.md) | A layered safety gate and a human-written crisis response | Accepted |
+| [0005](0005-encrypted-sqlite-database-on-the-device.md) | An encrypted SQLite database on the device | Accepted |
+| [0006](0006-encrypted-backup-file-owned-by-the-person.md) | An encrypted backup file that the person owns | Accepted |
+| [0007](0007-no-account-and-a-pseudonymous-credential-for-cloud-features.md) | No account, and a pseudonymous credential for cloud features | Accepted |
 
 ## Backlog
 

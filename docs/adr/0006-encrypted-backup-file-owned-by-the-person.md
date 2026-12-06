@@ -1,6 +1,6 @@
 # ADR-0006: An encrypted backup file that the person owns
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 

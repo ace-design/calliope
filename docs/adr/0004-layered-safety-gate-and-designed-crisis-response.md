@@ -1,6 +1,6 @@
 # ADR-0004: A layered safety gate and a human-written crisis response
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 - **Clinical review:** none yet. This ADR decides the mechanism. The clinical content it
