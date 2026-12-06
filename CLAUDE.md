@@ -65,7 +65,9 @@ These come from the nature of the product and apply before any ADR is written.
   marked unreviewed until a clinician has reviewed them; do not present drafts as
   validated.
 - **English and French now, Arabic soon.** No user-facing string is hard-coded, and no
-  layout assumes left-to-right.
+  layout assumes left-to-right. Nobody on the team reads Arabic yet: do not write Arabic
+  content, lexicons or evaluation data, with or without AI assistance, until Arabic
+  speakers can review it.
 - **The readers of this repository are students new to mobile development.** Prefer the
   plain, well-documented solution; explain a choice where a newcomer would wonder.
 

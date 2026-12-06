@@ -9,6 +9,9 @@ thrown away.
 | [Flutter spike](flutter-spike.md) | Can Flutter carry the app: text entry, encrypted storage, backup file, a model on the phone, the build and quality tooling? | ADR-0002, ADR-0005, ADR-0006, code quality ADR |
 | [AI spike](ai-spike.md) | How well do an on-device model and a cloud model read journal entries, in each language? | ADR on where inference runs, ADR-0004, backend ADR |
 
+A third spike, the AI spike repeated on Arabic entries, is planned for when Arabic
+speakers have joined the project. Until then, Arabic is checked only mechanically.
+
 The two are independent and can run in parallel. The Flutter spike asks whether a model
 *runs* on a phone; the AI spike asks whether its answers are *good enough*. Only the two
 together decide what runs on the device.

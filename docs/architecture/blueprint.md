@@ -302,6 +302,7 @@ Each becomes an ADR. Ordered by how much they block.
 | Dependence on one model provider | Price or policy change breaks the product | Ports of section 5 |
 | No clinical reviewer is found | The beta cannot start | Start looking now; the gate is not negotiable |
 | Students leave and knowledge goes with them | The project stalls every year | ADRs, this blueprint, `CLAUDE.md`, quality gate on every pull request |
+| Nobody on the team reads Arabic | Arabic cannot be written, evaluated or reviewed, so it cannot ship | Recruit Arabic-speaking contributors and a reviewer before starting; keep every screen right-to-left ready meanwhile |
 | Analysis and safety detection are weak in dialectal Arabic | Unsafe or useless for those users | Validate per language before enabling AI features in that language |
 
 ## 10. Sequence

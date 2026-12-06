@@ -161,4 +161,7 @@ architectural decisions that follow from them are recorded as ADRs.
 1. Who will do the clinical review, and when is it scheduled relative to the beta?
 2. How many beta testers, recruited how?
 3. Which Arabic-speaking communities first? This selects the dialects to test.
+   Nobody on the team reads Arabic: Arabic-speaking contributors, at least two, and a
+   reviewer are needed before any Arabic content, lexicon or evaluation can be written.
+   Until then the app is built ready for right-to-left, and Arabic is not enabled.
 4. Minimum age.

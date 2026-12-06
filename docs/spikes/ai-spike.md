@@ -155,8 +155,8 @@ knowing which model produced it.
 ## Not in scope
 
 Prompt optimisation beyond a reasonable first version, detection of patterns across many
-entries, the conversational mode, voice, fine-tuning of language models, and anything on
-a phone.
+entries, the conversational mode, voice, fine-tuning of language models, anything on a
+phone, and Arabic, as explained above.
 
 ## What the result changes
 
