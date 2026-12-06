@@ -164,6 +164,6 @@ architectural decisions that follow from them are recorded as ADRs.
    Nobody on the team reads Arabic: Arabic-speaking contributors, at least two, and a
    reviewer are needed before any Arabic content, lexicon or evaluation can be written.
    Until then the app is built ready for right-to-left, and Arabic is not enabled.
-4. Minimum age: 14, so that teenagers can use it (ADR-0014, proposed). What changes for
+4. Minimum age: 14, so that teenagers can use it (ADR-0014). What changes for
    users aged 14 to 17 is still to be decided with the clinical reviewer.
 5. Publisher: ideally the university. Its agreement is to be obtained.

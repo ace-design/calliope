@@ -1,6 +1,6 @@
 # ADR-0014: A general wellbeing app, held to Quebec's privacy law as the baseline
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 - **Not legal advice.** This is an engineering team's reading of the rules, written to

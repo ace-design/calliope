@@ -57,6 +57,11 @@ These come from the nature of the product and apply before any ADR is written.
   decision in an ADR and explicit consent in the product.
 - **Calliope is a wellbeing app, not a medical device.** It does not diagnose, treat or
   replace professional care. Wording, features and AI output all stay inside that line.
+  ADR-0014 fixes the intended use, the claims never to make (say "reviewed by a licensed
+  mental-health professional for safety", never "clinically validated" or "proven"), and
+  the features that need a new ADR before being built. This applies to every text,
+  including documents, talks and papers.
+- **For people aged 14 and over.** Teenagers are intended users; children are not.
 - **AI output about someone's emotional life can cause harm.** Any AI feature needs a
   stated answer to: what happens when the entry describes a crisis, and what happens when
   the model is wrong.
