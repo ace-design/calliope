@@ -19,7 +19,8 @@ considered, the choice and its consequences. The process is described in
 | [0008](0008-jpipe-justifications-for-the-claims-calliope-makes.md) | jPipe justifications for the claims Calliope makes about itself | Accepted |
 | [0009](0009-curated-activity-catalogue-the-model-selects.md) | A curated activity catalogue; the model selects, it does not invent | Accepted |
 | [0010](0010-clinical-and-language-review-recorded-against-content-hashes.md) | Clinical and language review, recorded against content hashes | Accepted |
-| [0011](0011-releases-start-from-a-tag-and-stop-at-the-testing-tracks.md) | Releases start from a human's tag and stop at the stores' testing tracks | Proposed |
+| [0011](0011-releases-start-from-a-tag-and-stop-at-the-testing-tracks.md) | Releases start from a human's tag and stop at the stores' testing tracks | Accepted |
+| [0012](0012-sonarqube-cloud-on-top-of-the-dart-toolchain.md) | SonarQube Cloud as the quality gate, on top of Dart's own tools | Proposed |
 
 ## Backlog
 
@@ -43,4 +44,3 @@ for each.
 | State management and app structure in Flutter | First line of app code |
 | Usage metering and quotas | The closed beta |
 | Localisation approach (English, French, then Arabic and right-to-left) | First screen |
-| Code quality tooling (SonarQube is the candidate) | First pull request with code |

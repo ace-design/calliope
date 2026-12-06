@@ -1,6 +1,6 @@
 # ADR-0011: Releases start from a human's tag and stop at the stores' testing tracks
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 

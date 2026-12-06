@@ -128,7 +128,7 @@ Method: a GitHub Actions workflow on the spike directory.
 | --- | --- |
 | The workflow builds the Android app and the iOS app, unsigned, on hosted runners | Yes; report the duration of each |
 | Formatting and static analysis run in the workflow | Yes |
-| SonarQube analyses the Dart code and shows test coverage | Yes; report which edition, and whether it is free for a public repository |
+| SonarQube Cloud analyses the Dart code and shows test coverage | Yes; confirm that it is free for this public repository |
 | The quality gate can block a pull request | Yes |
 
 **Pass:** both builds succeed and Dart is analysed. If SonarQube cannot do it, name the
