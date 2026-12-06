@@ -69,8 +69,8 @@ These come from the nature of the product and apply before any ADR is written.
   validated. A model is never a reviewer: never create or edit a file under
   `content/reviews/`, and never move content out of a drafts directory. Only the
   architect does, from a reviewer's written confirmation.
-- **English and French now, Arabic soon.** No user-facing string is hard-coded, and no
-  layout assumes left-to-right. Nobody on the team reads Arabic yet: do not write Arabic
+- **English and French now, at parity, Arabic soon** (ADR-0013). No user-facing string is
+  hard-coded, and no layout assumes left-to-right. Nobody on the team reads Arabic yet: do not write Arabic
   content, lexicons or evaluation data, with or without AI assistance, until Arabic
   speakers can review it.
 - **The readers of this repository are students new to mobile development.** Prefer the

@@ -1,6 +1,6 @@
 # ADR-0013: Localisation: languages, countries and text direction are separate
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Deciders:** Sébastien Mosser
 
