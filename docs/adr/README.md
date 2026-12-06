@@ -34,14 +34,14 @@ for each.
 | --- | --- |
 | How much AI runs on the device, and which cloud model serves those who opt in | Everything in the AI pipeline, cost |
 | Trusted contact | The crisis response offering it |
-| Minors, if the audience is widened beyond adults | Any user under the age of majority |
+| What changes for users aged 14 to 17 | AI features for teenagers |
 | Backend platform, logging and retention | Cloud AI |
 | Backup file format | The backup feature |
 | Catalogue file format, schema and contraindication tags | The first activity |
 | Content updates without an app release | Fast withdrawal of an activity |
 | Licence of the content | Publishing the catalogue |
 | Reporting a concern about a suggestion | The beta |
-| Publisher, person in charge of personal information, and developer accounts | The beta |
+| Agreement of the university to publish; person in charge of personal information; developer accounts | The beta |
 | Privacy impact assessment, privacy policy and terms of use | The beta |
 | Export format | The export feature |
 | State management and app structure in Flutter | First line of app code |

@@ -121,7 +121,7 @@ What it requires, and where the design answers it:
 | The most protective settings by default | **[to confirm]** | Local by default |
 | Rights of access, correction, deletion and portability | **[to confirm]** | Everything is on the device; export and "delete everything" exist; the backend holds a counter |
 | A register of confidentiality incidents, and notification when there is a risk of serious harm | **[to confirm]** | To set up with the backend |
-| Parental consent below the age of 14 | **[to confirm]** | Not applicable while rule 6 holds |
+| Parental consent below the age of 14 | **[to confirm]** | The app is not available below 14 (rule 6) |
 
 Three consequences for the engineering:
 
@@ -143,19 +143,57 @@ Three consequences for the engineering:
 | Both: privacy declarations on the store page match the app's behaviour | **[to confirm]** | Checked by the architect at each release (ADR-0011) |
 | Both: closer review of apps touching health | **[to confirm]** | The intended use, the reviewed content and the crisis response are documented and can be shown to a reviewer |
 
-### 6. Adults only, for now
+### 6. Teenagers and adults, not children
 
-The beta, and the app until an ADR decides otherwise, is for adults: people who have
-reached the age of majority where they live. The store age rating and the terms say so,
-and testers are recruited accordingly. Younger users raise questions of consent, of
-content and of crisis handling that have not been studied.
+Calliope is for people aged 14 and over. Teenagers are among the people it is meant
+for; children are not.
+
+- **Why 14.** In Quebec, consent to the use of personal information is given by the
+  parent below that age **[to confirm]**. Starting at 14 lets a teenager decide for
+  themselves about their own journal, which matters for a private diary. Whether 14
+  holds in the other provinces is a question for the legal review.
+- **How age is known.** The person states their age range at first launch. The app keeps
+  the range, on the device, and no date of birth. Below 14 the app is not available. No
+  identity document is asked for.
+- **The journal and the safety floor are the same at every age.**
+- **Everything reviewed is reviewed for teenagers too.** The clinician who reviews the
+  catalogue and the crisis content (ADR-0010) has experience with adolescents, or a
+  second reviewer does. Activities carry the ages they suit. Crisis resources include
+  services meant for young people.
+- **AI features for those under the age of majority are switched on only when** the
+  terms of the model provider allow it **[to confirm: several providers restrict use by
+  or for minors]**, the reviewed content covers that age, and the legal review has
+  looked at it. Until then a teenager has the journal, the check-ins, the catalogue to
+  browse, and the safety floor.
+- **Rule 7 of ADR-0004 stands:** the app tells no one, a parent included. A diary that
+  reports to parents would not be used. Whether this is right for the youngest users is
+  a question put explicitly to the clinical reviewer and to the legal review.
+
+What else changes for users aged 14 to 17 is decided in an ADR of its own, with the
+clinical reviewer.
 
 ### 7. Someone is answerable
 
-Before the beta, the following are settled and written down: the legal entity that
-publishes Calliope; the person in charge of personal information; who signs the
-agreement with the model provider and with the reviewers; who owns the developer
-accounts. Without a publisher, none of the obligations above has anyone to carry it.
+The intended publisher is the university. This is a wish, not yet an agreement. With the
+university as publisher, the following are to be obtained from it and written down
+before the beta:
+
+- its agreement to publish the app under its name, and under which unit;
+- the person in charge of personal information, who is likely to be its privacy office;
+- who signs the agreement with the model provider and with the reviewers;
+- the Apple and Google developer accounts, held by the institution and not by a person;
+- insurance cover for the app;
+- its position on intellectual property, given that the code is public under an open
+  licence;
+- whether it can carry a paid subscription later, or whether another entity would be
+  needed then.
+
+Which privacy statute applies depends on the publisher's status and on where it is
+established: a university is not an ordinary enterprise, and the answer belongs to its
+legal office. Whatever the answer, rule 4 keeps the Quebec private-sector standard as the
+design baseline, so that the product does not have to change if the answer does.
+
+Without a publisher, none of the obligations in this ADR has anyone to carry it.
 
 ### 8. Language
 
@@ -185,6 +223,10 @@ own consent (decided on 2026-12-06).
   already aimed at.
 - **Positive:** the position is enforced in the pipeline and in the output check, not
   left to each author's memory.
+- **Positive:** a teenager can keep a private journal with the same protection as an
+  adult, without waiting for the AI features.
+- **Positive:** an institution as publisher brings a legal office, a privacy office and
+  continuity beyond any one person.
 - **Negative:** Calliope cannot say that it helps with depression or anxiety, even to
   people looking for exactly that, and even if it does help.
 - **Negative:** several plausible features are closed, among them symptom questionnaires
@@ -198,18 +240,29 @@ own consent (decided on 2026-12-06).
   them differently than we do.
 - **Negative:** the privacy impact assessment, the policy, the agreements and the
   incident register are real work with no code in it, and they gate the beta.
-- **Negative:** adults only excludes people who might benefit.
+- **Negative:** serving teenagers raises the bar everywhere: a reviewer with adolescent
+  experience, content marked by age, youth crisis services, provider terms, and more to
+  examine in the legal review. It may delay AI features for them well after adults.
+- **Negative:** a stated age range can be falsified. A child who lies about their age
+  gets an app that was not reviewed for them. Accepted, as the alternative is asking for
+  identity.
+- **Negative:** a university publisher brings its pace and its approvals. Each office
+  listed in rule 7 can take months.
 - **Follow-up:**
   - a legal review of this ADR, the intended use, the privacy policy and the assessment,
     before the beta;
   - the points marked to confirm;
-  - the publisher, the person in charge, and the developer accounts;
+  - approach the university: legal office, privacy office, the unit that handles
+    software distribution and intellectual property;
   - the privacy impact assessment, once the backend and the provider are chosen;
   - the privacy policy and the terms of use, in English and French;
   - the lists of forbidden terms, with the language owners;
   - the choice of a provider and a region that keep the assessment simple;
   - insurance, with the publisher;
-  - an ADR on minors, if the audience is to be widened.
+  - an ADR on what changes for users aged 14 to 17, with the clinical reviewer;
+  - the model providers' terms on use by minors, as a criterion when choosing one;
+  - any duty to report that could arise from a minor's entry, given that no person on
+    the team reads entries: a question for the legal review.
 
 ## Validation
 

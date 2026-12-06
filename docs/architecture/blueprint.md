@@ -46,6 +46,8 @@ Taken on 2026-12-06 and detailed in the
 - Clinical review of the catalogue and the crisis path is a release gate.
 - Not a research instrument for the beta; opt-in studies later.
 - A small team of students without mobile experience, working with an AI assistant.
+- For people aged 14 and over: teenagers are among the intended users, children are not.
+- The university is the intended publisher.
 
 ## 3. Quality attributes, in priority order
 
@@ -283,7 +285,7 @@ Each becomes an ADR. Ordered by how much they block.
 | 8 | Backend platform, logging and retention | Needed for opt-in cloud analysis: what it runs on, what it logs, what it and the provider retain | 2, 5 |
 | 9 | State management and app structure | First code decision | 1 |
 | 10 | Usage metering and quotas | Needed for the free beta, reused by the subscription | 8 |
-| 11 | Regulatory positioning | Proposed in [ADR-0014](../adr/0014-a-general-wellbeing-app-under-quebec-privacy-law.md): a general wellbeing app with a fixed intended use; Quebec's privacy law as the baseline; adults only for now; legal review before the beta | |
+| 11 | Regulatory positioning | Proposed in [ADR-0014](../adr/0014-a-general-wellbeing-app-under-quebec-privacy-law.md): a general wellbeing app with a fixed intended use; Quebec's privacy law as the baseline; for people aged 14 and over; the university as intended publisher; legal review before the beta | |
 | 12 | Localisation approach | Decided in [ADR-0013](../adr/0013-localisation-languages-countries-and-text-direction.md): interface language, country and entry language are separate; a language is enabled in two steps, journal then AI | 1 |
 | 13 | Code quality tooling | Decided in [ADR-0012](../adr/0012-sonarqube-cloud-on-top-of-the-dart-toolchain.md): Dart's formatter, analyser and tests, then SonarQube Cloud as the gate on new code | 1 |
 | 14 | Clinical review process | Decided in [ADR-0010](../adr/0010-clinical-and-language-review-recorded-against-content-hashes.md): review packets, written confirmation, records naming content hashes | 6, 7 |
@@ -297,7 +299,7 @@ Each becomes an ADR. Ordered by how much they block.
 | A suggestion is inappropriate for someone in distress | Harm to a person | Safety gate, curated catalogue, contraindications, human-written crisis path |
 | Journal data leaks, from device, backend or provider | Severe and irreversible for the person | Local-first, encryption, minimal data sent, no content in logs |
 | The app drifts into medical claims | Regulatory exposure, store rejection | Intended use and forbidden terms of ADR-0014, checked in the pipeline and in the output check |
-| Nobody is legally answerable for the app | No one can sign agreements or carry the privacy obligations | Settle the publisher before the beta |
+| The university does not agree to publish, or takes long to | No one can sign agreements or carry the privacy obligations; the beta waits | Approach its legal and privacy offices now |
 | The AI is confidently wrong about how someone feels | Loss of trust | Show sources, allow correction, phrase as observation |
 | Cloud AI cost grows with engagement | The most engaged users cost the most | Incremental analysis, quotas, on-device where possible |
 | People stop journalling after two weeks | No data, no product | Product problem first: see the brainstorm |
