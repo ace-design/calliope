@@ -80,7 +80,7 @@ flowchart TB
     subgraph Optional services
         B[Calliope backend]
         L[AI model provider]
-        C[(Backup or sync storage)]
+        C[(Storage chosen by the person)]
     end
     P --> A
     A --- K
@@ -88,7 +88,7 @@ flowchart TB
     A --- N
     A -. consent .-> B
     B --> L
-    A -. opt-in .-> C
+    A -. opt-in, encrypted file .-> C
 ```
 
 The backend and the model provider are needed as soon as someone opts in to cloud
@@ -194,6 +194,18 @@ erDiagram
 Derived data is the class that gets forgotten: a mood history is as revealing as the text
 it came from.
 
+### Storage, backup and identity (proposed)
+
+- **On the device:** one SQLite database encrypted as a whole, its key in the platform
+  keystore and bound to the device; media in separately encrypted files. Excluded from
+  the operating system's backups (ADR-0005).
+- **Backup:** opt-in, one encrypted file that the person stores where they choose,
+  protected by a recovery code that only they hold. No server of ours holds a journal.
+  No sync between devices (ADR-0006).
+- **Identity:** none for the journal. Opting in to cloud analysis creates a pseudonymous
+  credential, which lets the backend enforce quotas without knowing who is writing
+  (ADR-0007).
+
 ## 7. The AI pipeline
 
 ```mermaid
@@ -262,12 +274,12 @@ Each becomes an ADR. Ordered by how much they block.
 | --- | --- | --- | --- |
 | 1 | App framework | Proposed in [ADR-0002](../adr/0002-flutter-as-app-framework.md) | |
 | 2 | How much AI runs on the device, and which cloud model serves those who opt in | Shapes quality without consent, cost, offline behaviour | Spike on model quality |
-| 3 | Storage and encryption at rest | Needed before any persistence code | 1 |
-| 4 | Sync and backup | A lost phone must not mean a lost journal, yet a server holding journals is a liability. Options: none, export only, the person's own cloud, end-to-end encrypted backend | 3 |
-| 5 | Accounts and identity | No account at all is possible if 2 is on-device and 4 is not a backend | 2, 4 |
+| 3 | Storage and encryption at rest | Proposed in [ADR-0005](../adr/0005-encrypted-sqlite-database-on-the-device.md): one SQLite database encrypted as a whole, key in the platform keystore | 1 |
+| 4 | Sync and backup | Proposed in [ADR-0006](../adr/0006-encrypted-backup-file-owned-by-the-person.md): an encrypted file the person stores where they choose; no sync, no server | 3 |
+| 5 | Accounts and identity | Proposed in [ADR-0007](../adr/0007-no-account-and-a-pseudonymous-credential-for-cloud-features.md): no account; a pseudonymous credential created when opting in to cloud features | 2, 4 |
 | 6 | Crisis and safety handling | Proposed in [ADR-0004](../adr/0004-layered-safety-gate-and-designed-crisis-response.md); its clinical content is still to be written and reviewed | 2 |
 | 7 | Activity catalogue | Who writes it, on what evidence, how it is reviewed and localised | |
-| 8 | Backend platform | Only if 2, 4 or 5 need one | 2, 4, 5 |
+| 8 | Backend platform, logging and retention | Needed for opt-in cloud analysis: what it runs on, what it logs, what it and the provider retain | 2, 5 |
 | 9 | State management and app structure | First code decision | 1 |
 | 10 | Usage metering and quotas | Needed for the free beta, reused by the subscription | 8 |
 | 11 | Regulatory positioning | Wellbeing versus health claims; Quebec Law 25 and PIPEDA for the Canadian launch, GDPR and others as countries are added; app store rules for health and AI apps | |

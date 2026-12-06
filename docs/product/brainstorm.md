@@ -87,7 +87,9 @@ have material. Remembering one's life is a welcome side effect, not a goal.
   each. The journal works with every switch off.
 - **[v1?]** Private entries, excluded from any analysis.
 - **[v1?]** "Why am I seeing this?" on every insight and suggestion.
-- **[later]** Encrypted backup, and moving to a new phone.
+- **[v1?]** Encrypted backup file with a recovery code, and restoring it on a new phone,
+  Android or iPhone. Without it a lost phone is a lost journal.
+- **[core]** No account and no sign-up to write a journal.
 
 ## 6. Safety
 

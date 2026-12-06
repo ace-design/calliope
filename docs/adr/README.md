@@ -13,6 +13,9 @@ considered, the choice and its consequences. The process is described in
 | [0002](0002-flutter-as-app-framework.md) | Flutter as the app framework | Proposed |
 | [0003](0003-github-actions-for-ci-cd.md) | GitHub Actions for CI/CD | Accepted |
 | [0004](0004-layered-safety-gate-and-designed-crisis-response.md) | A layered safety gate and a human-written crisis response | Proposed |
+| [0005](0005-encrypted-sqlite-database-on-the-device.md) | An encrypted SQLite database on the device | Proposed |
+| [0006](0006-encrypted-backup-file-owned-by-the-person.md) | An encrypted backup file that the person owns | Proposed |
+| [0007](0007-no-account-and-a-pseudonymous-credential-for-cloud-features.md) | No account, and a pseudonymous credential for cloud features | Proposed |
 
 ## Backlog
 
@@ -23,13 +26,12 @@ for each.
 | Topic | Blocks |
 | --- | --- |
 | How much AI runs on the device, and which cloud model serves those who opt in | Everything in the AI pipeline, cost |
-| Journal storage and encryption at rest | Any persistence code |
-| Sync and backup model (none, user's own cloud, Calliope backend) | Account model, backend scope |
-| Account and identity model | Backend, onboarding |
 | Trusted contact | The crisis response offering it |
 | Minimum age and handling of minors | Onboarding, the crisis response |
 | Activity catalogue: curated, generated, or both | Suggestion feature |
-| Backend platform, if a backend exists | Sync, cloud AI |
+| Backend platform, logging and retention | Cloud AI |
+| Backup file format | The backup feature |
+| Export format | The export feature |
 | State management and app structure in Flutter | First line of app code |
 | Usage metering and quotas | The closed beta |
 | Localisation approach (English, French, then Arabic and right-to-left) | First screen |
