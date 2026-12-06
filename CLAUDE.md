@@ -88,4 +88,9 @@ branch.
 2026-12-06). From the first commit of application code, work goes on a branch cut from
 `dev` and comes back through a pull request.
 
+**Hotfixes are allowed in this project** (decided by the user on 2026-12-06, see
+ADR-0011): `hotfix/X.Y.Z` is cut from `main`, comes back through one pull request into
+`main`, is tagged by a person, and `main` is then merged back into `dev`. The architect
+decides when a fix qualifies. Never start one unasked.
+
 The repository is public: commit nothing private about a person, and no secret.

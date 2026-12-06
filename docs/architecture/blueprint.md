@@ -364,7 +364,8 @@ Constraints already known:
 - **Draft content reaches team members only.** Development and internal builds may load
   drafts, marked on screen; a release build cannot
   ([ADR-0011](../adr/0011-releases-start-from-a-tag-and-stop-at-the-testing-tracks.md), proposed).
-- **`dev` stays releasable.** There is no hotfix route apart from a normal release.
+- **Hotfixes are allowed.** An urgent fix can be cut from `main` as `hotfix/X.Y.Z`, go
+  through the same gates as a release, and is merged back into `dev` afterwards.
 
 ### Where jPipe fits
 

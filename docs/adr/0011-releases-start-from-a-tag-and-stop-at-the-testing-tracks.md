@@ -11,7 +11,7 @@ Actions and left the process open). What is fixed already:
 
 - the branching model: work goes into `dev`; a release is one pull request from
   `release/X.Y.Z` into `main`; the tag is pushed by a person; `main` is then merged back
-  into `dev`;
+  into `dev`. This ADR adds a hotfix route to it;
 - a release that cannot justify its claims does not ship
   ([ADR-0008](0008-jpipe-justifications-for-the-claims-calliope-makes.md));
 - reviewed content is bundled in the app and drafts never reach a user
@@ -108,6 +108,7 @@ tag once the cause is fixed outside the code; a fix in the code is a new version
 | Step | Who |
 | --- | --- |
 | Decide to release; cut `release/X.Y.Z`; set the version; date the CHANGELOG | A maintainer |
+| Decide that a fix is a hotfix | The architect |
 | Review and merge the release pull request into `main` | A human reviewer |
 | Push the tag | A maintainer. Never an AI assistant |
 | Test the build from the testing track against the release checklist | Team members |
@@ -143,11 +144,31 @@ purpose.
 Promotion uses the stores' staged rollout. A problem found during rollout pauses it. The
 versions already installed stay installed; the remedy is the next version.
 
-### 8. `dev` stays releasable
+### 8. Hotfixes
 
-An urgent fix takes the same path as any release: into `dev`, then a release branch.
-There is no separate hotfix route. Work that is not ready is therefore kept out of
-`dev`, or switched off, so that a release can be cut from it on any day.
+A hotfix is a release cut from `main` instead of `dev`, for a fix that cannot wait for
+what `dev` currently holds.
+
+- **When:** a defect in a published version that harms people, loses or exposes data, or
+  blocks the use of the journal; or the withdrawal of content whose approval a reviewer
+  has withdrawn (ADR-0010). The architect decides. Anything else waits for a normal
+  release.
+- **Branch:** `hotfix/X.Y.Z`, cut from the tag of the published version on `main`, where
+  `X.Y.Z` is the next patch number. It contains the fix, its tests, the version and the
+  dated CHANGELOG entry, and nothing else.
+- **Path:** one pull request into `main`, reviewed and merged by a person, then a tag
+  pushed by a person. From the tag onwards it is an ordinary release: rule 3 applies in
+  full.
+- **No gate is skipped.** The quality gate, the upgrade tests and the justifications run
+  as for any release. A hotfix is faster because it is small, not because it is checked
+  less.
+- **Afterwards,** `main` is merged back into `dev` at once, so that the fix is not lost
+  at the next release.
+- **Content in a hotfix** follows the same review rules. Removing an item needs no new
+  approval; changing or adding one does.
+
+When `dev` holds nothing that is not ready, a normal release is preferred: it is the path
+the team practises.
 
 ### 9. The backend
 
@@ -173,8 +194,12 @@ with the first application code and updated with each change that a user would n
 - **Negative:** the pipeline holds credentials that can publish an app. Its protection
   rules are as critical as the code, and a public repository invites attempts.
 - **Negative:** the first signed build is known to be laborious on iOS. Plan days for it.
-- **Negative:** with no hotfix route, an urgent fix carries everything already in `dev`.
-  Keeping `dev` releasable is a discipline for the whole team.
+- **Positive:** an urgent fix does not have to carry unfinished work from `dev`.
+- **Negative:** there are two ways into `main`. The hotfix route is used rarely, so it
+  is the one most likely to be done wrong: a forgotten merge back into `dev` brings the
+  defect back at the next release, and that merge can conflict with work in progress.
+- **Negative:** "urgent" is a judgement. If hotfixes become frequent, they are a way
+  around the normal release, and the cause is elsewhere.
 - **Negative:** store review sits between a tag and its users, for hours or days. An
   urgent fix, including withdrawing an activity, cannot be faster than that.
 - **Negative:** internal builds contain draft content. A team member's phone showing an
@@ -200,8 +225,9 @@ with the first application code and updated with each change that a user would n
 
 A rehearsal before the beta: a version `0.1.0` goes through the whole path to the testing
 tracks, with a deliberately failing justification first, to see the release stop. The
-second version is then released by a student following this page alone.
+second version is then released by a student following this page alone. A hotfix
+`0.1.1` is rehearsed too, including the merge back into `dev`.
 
-Revisit if releases are delayed by the process more than by the work, if the single path
-through `dev` proves too slow for an urgent fix, or if the team wants testers to receive
+Revisit if releases are delayed by the process more than by the work, if hotfixes become
+routine, or if the team wants testers to receive
 builds more often than versions are cut.
