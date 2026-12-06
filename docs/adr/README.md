@@ -12,6 +12,7 @@ considered, the choice and its consequences. The process is described in
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
 | [0002](0002-flutter-as-app-framework.md) | Flutter as the app framework | Proposed |
 | [0003](0003-github-actions-for-ci-cd.md) | GitHub Actions for CI/CD | Accepted |
+| [0004](0004-layered-safety-gate-and-designed-crisis-response.md) | A layered safety gate and a human-written crisis response | Proposed |
 
 ## Backlog
 
@@ -25,7 +26,8 @@ for each.
 | Journal storage and encryption at rest | Any persistence code |
 | Sync and backup model (none, user's own cloud, Calliope backend) | Account model, backend scope |
 | Account and identity model | Backend, onboarding |
-| Crisis and safety handling | Any AI feature shipping to users |
+| Trusted contact | The crisis response offering it |
+| Minimum age and handling of minors | Onboarding, the crisis response |
 | Activity catalogue: curated, generated, or both | Suggestion feature |
 | Backend platform, if a backend exists | Sync, cloud AI |
 | State management and app structure in Flutter | First line of app code |

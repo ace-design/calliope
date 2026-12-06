@@ -94,6 +94,10 @@ have material. Remembering one's life is a welcome side effect, not a goal.
 - **[core]** When an entry suggests a crisis, a response written by people: acknowledge,
   show local helplines, offer to contact someone trusted. No generated advice at that
   point.
+- **[core]** "Get help now", reachable from every screen, whether or not anything was
+  detected.
+- **[core]** The app never contacts anyone on its own; every call or message is started
+  by the person.
 - **[core]** Clear statement, at onboarding and in context, of what Calliope is not.
 - **[v1?]** A trusted contact the person chooses in advance.
 - **[later]** Suggesting professional help when low mood persists over weeks, with care in

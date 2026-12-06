@@ -225,6 +225,10 @@ Design positions taken in this draft, each to be confirmed by an ADR:
   the amount of text that leaves the device.
 - **The AI never speaks in the first person as a therapist,** makes no diagnosis, and
   names no condition.
+- **Help does not depend on detection.** A "Get help now" entry is always on screen, since
+  any detector will miss some entries
+  ([ADR-0004](../adr/0004-layered-safety-gate-and-designed-crisis-response.md), proposed).
+- **When the gate cannot run, no AI output is shown.**
 - **The safety gate has a floor on the device.** Crisis detection must work for someone
   who has consented to nothing, so a local check always runs; the cloud model, when
   consented to, adds to it and never replaces it.
@@ -261,7 +265,7 @@ Each becomes an ADR. Ordered by how much they block.
 | 3 | Storage and encryption at rest | Needed before any persistence code | 1 |
 | 4 | Sync and backup | A lost phone must not mean a lost journal, yet a server holding journals is a liability. Options: none, export only, the person's own cloud, end-to-end encrypted backend | 3 |
 | 5 | Accounts and identity | No account at all is possible if 2 is on-device and 4 is not a backend | 2, 4 |
-| 6 | Crisis and safety handling | Required before any AI feature reaches a user | 2 |
+| 6 | Crisis and safety handling | Proposed in [ADR-0004](../adr/0004-layered-safety-gate-and-designed-crisis-response.md); its clinical content is still to be written and reviewed | 2 |
 | 7 | Activity catalogue | Who writes it, on what evidence, how it is reviewed and localised | |
 | 8 | Backend platform | Only if 2, 4 or 5 need one | 2, 4, 5 |
 | 9 | State management and app structure | First code decision | 1 |
